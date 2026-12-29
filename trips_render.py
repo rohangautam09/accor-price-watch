@@ -633,7 +633,7 @@ document.addEventListener('DOMContentLoaded',function(){{
 
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Points Ledger — Trips</title>
+<title>Rohan's Ledger — Trips</title>
 <style>{PAGE_CSS}
 .tbar {{ display:flex; height:.5rem; border-radius:99px; overflow:hidden;
   margin:.7rem 0 .6rem; background:var(--box); }}
@@ -759,7 +759,7 @@ document.addEventListener('DOMContentLoaded',function(){{
   border:1px solid var(--line); border-radius:7px; background:var(--bg);
   color:var(--fg); font-size:1em; }}
 </style></head><body>
-<div class="brand">Points Ledger</div>
+<div class="brand">Rohan's Ledger</div>
 {nav}<h1>Trip expenses</h1>
 <div class="hmeta">What every trip cost, by category</div>
 <div class="layout">

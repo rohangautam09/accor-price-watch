@@ -22,8 +22,9 @@ CITY_CENTERS = {
 PAGE_CSS = r"""
 .brand { font-size:.92rem; font-weight:650; letter-spacing:-.005em;
   color:var(--muted); margin:0 0 .75rem; }
-/* brand tabs — Accor and Marriott are separate pages sharing one shell */
-.tabs { display:flex; gap:.4rem; margin:0 0 1.2rem; }
+/* brand tabs — every tab is its own page sharing one shell. They wrap:
+   there are seven of them now, which is more than a phone fits on one row. */
+.tabs { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 1.2rem; }
 .tabs a { padding:.5rem 1.1rem; border-radius:10px; text-decoration:none;
   font-size:.94rem; font-weight:550; color:var(--muted);
   border:1px solid var(--line); background:var(--card); }
@@ -380,6 +381,9 @@ details input, .pane > form input { padding:.45rem .55rem;
 @media (max-width: 760px) {
   body { padding:1.2rem .8rem 3rem; }
   h1 { font-size:1.35rem; }
+  /* seven wrapped tabs would eat half a phone screen at full size */
+  .tabs { gap:.3rem; margin-bottom:.9rem; }
+  .tabs a { padding:.4rem .7rem; font-size:.86rem; border-radius:8px; }
   .card { padding:.9rem .85rem; border-radius:14px; }
   .chead { flex-direction:column; gap:.5rem; }
   /* in column flow a flex-basis would become a height — reset it */
@@ -1456,10 +1460,10 @@ async function removeHotel(code,dateIn,nights,name){
 
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Points Ledger — Accor</title>
+<title>Rohan's Ledger — Accor</title>
 <style>{PAGE_CSS}
 </style></head><body>
-<div class="brand">Points Ledger</div>
+<div class="brand">Rohan's Ledger</div>
 {nav}<h1>Accor price watch</h1>
 <div class="hmeta">{subtitle}</div>
 <div class="lastcheck">Last checked: <span id="stamp">{checked}</span></div>
